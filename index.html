@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaroth Badilla Sánchez - CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-gray: #f8f9fa;
+            --border-color: #ddd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            line-height: 1.4;
+            background-color: #f5f5f5;
+            font-size: 12px;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 5mm auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10mm;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24pt;
+            margin-bottom: 3mm;
+        }
+        
+        .header p {
+            font-size: 14pt;
+            margin-bottom: 4mm;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6mm;
+            font-size: 11pt;
+        }
+        
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+        }
+        
+        .language-toggle {
+            position: absolute;
+            top: 4mm;
+            right: 4mm;
+            background-color: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 2mm 4mm;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 10pt;
+        }
+        
+        .language-toggle:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        .print-btn {
+            position: absolute;
+            top: 4mm;
+            left: 4mm;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 2mm 4mm;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            font-size: 10pt;
+        }
+        
+        .print-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .edit-btn {
+            position: absolute;
+            top: 4mm;
+            left: 20mm;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 2mm 4mm;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            font-size: 10pt;
+        }
+        
+        .edit-btn:hover {
+            background-color: #229954;
+        }
+        
+        .content {
+            padding: 8mm;
+        }
+        
+        .section {
+            margin-bottom: 6mm;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14pt;
+            color: var(--primary-color);
+            margin-bottom: 3mm;
+            padding-bottom: 2mm;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 3mm;
+        }
+        
+        .experience-item, .education-item {
+            margin-bottom: 5mm;
+            padding-left: 4mm;
+            border-left: 2px solid var(--secondary-color);
+        }
+        
+        .experience-item h3, .education-item h3 {
+            font-size: 12pt;
+            margin-bottom: 2mm;
+            color: var(--primary-color);
+        }
+        
+        .company, .institution {
+            font-weight: 500;
+            color: var(--secondary-color);
+            margin-bottom: 2mm;
+            font-size: 11pt;
+        }
+        
+        .date {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 2mm;
+            font-size: 10pt;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3mm;
+            margin-top: 3mm;
+        }
+        
+        .skill-tag {
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2mm 4mm;
+            font-size: 10pt;
+        }
+        
+        .two-column {
+            display: flex;
+            gap: 8mm;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        ul {
+            padding-left: 5mm;
+            margin-bottom: 2mm;
+        }
+        
+        li {
+            margin-bottom: 2mm;
+            font-size: 11pt;
+        }
+        
+        .edit-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+        }
+        
+        .edit-content {
+            background-color: white;
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .edit-section {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .edit-section h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .edit-field {
+            margin-bottom: 10px;
+        }
+        
+        .edit-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .edit-field input, .edit-field textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .edit-field textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .edit-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .add-item {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .remove-item {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-size: 10px;
+            margin-left: 10px;
+        }
+        
+        @media print {
+            .print-btn, .language-toggle, .edit-btn {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            
+            .container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                height: 297mm;
+            }
+            
+            .content {
+                height: calc(100% - 70mm);
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            body {
+                font-size: 11pt;
+            }
+            
+            @page {
+                size: A4;
+                margin: 0;
+                padding: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 18pt;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .language-toggle, .print-btn, .edit-btn {
+                position: static;
+                margin: 3mm auto;
+                display: block;
+                width: fit-content;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="print-btn" onclick="window.print()">
+                <i class="fas fa-print"></i> <span class="print-text">Imprimir CV</span>
+            </button>
+            <button class="edit-btn" onclick="openEditPanel()">
+                <i class="fas fa-edit"></i> <span class="edit-text">Editar CV</span>
+            </button>
+            <div class="language-toggle" onclick="toggleLanguage()">
+                <i class="fas fa-language"></i> <span id="lang-text">EN</span>
+            </div>
+            <h1 id="name">Jaroth Badilla Sánchez</h1>
+            <p class="job-title-es" id="title-es">Técnico en Seguridad Electrónica</p>
+            <p class="job-title-en hidden" id="title-en">Electronic Security Technician</p>
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> <span id="phone">+506 6452-6838</span></span>
+                <span><i class="fas fa-envelope"></i> <span id="email">jbadillasanchez@outlook.com</span></span>
+                <span><i class="fab fa-linkedin"></i> <span id="linkedin">linkedin.com/in/jaroth-badilla</span></span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="two-column">
+                <!-- Left Column -->
+                <div class="column">
+                    <!-- Professional Summary -->
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-user"></i> 
+                            <span class="section-title-es">Resumen</span>
+                            <span class="section-title-en hidden">Summary</span>
+                        </h2>
+                        <p class="summary-es" id="summary-es">
+                            Profesional especializado en instalación, mantenimiento y monitoreo de sistemas de seguridad electrónica. Experiencia en CCTV, alarmas y soporte técnico. Conocimientos en administración de servidores, redes y soluciones IT.
+                        </p>
+                        <p class="summary-en hidden" id="summary-en">
+                            Skilled professional in installation, maintenance, and monitoring of electronic security systems. Expertise in CCTV, alarms, and technical support. Knowledge in server administration, networking, and IT solutions.
+                        </p>
+                    </div>
+                    
+                    <!-- Work Experience -->
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-briefcase"></i> 
+                            <span class="section-title-es">Experiencia</span>
+                            <span class="section-title-en hidden">Experience</span>
+                        </h2>
+                        <div id="experience-container">
+                            <!-- Experience items will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="column">
+                    <!-- Education -->
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-graduation-cap"></i> 
+                            <span class="section-title-es">Educación</span>
+                            <span class="section-title-en hidden">Education</span>
+                        </h2>
+                        <div id="education-container">
+                            <!-- Education items will be dynamically generated -->
+                        </div>
+                    </div>
+                    
+                    <!-- Skills -->
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-cogs"></i> 
+                            <span class="section-title-es">Habilidades</span>
+                            <span class="section-title-en hidden">Skills</span>
+                        </h2>
+                        <div class="skills-list" id="skills-container">
+                            <!-- Skills will be dynamically generated -->
+                        </div>
+                    </div>
+                    
+                    <!-- Languages -->
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-language"></i> 
+                            <span class="section-title-es">Idiomas</span>
+                            <span class="section-title-en hidden">Languages</span>
+                        </h2>
+                        <div class="skills-list" id="languages-container">
+                            <!-- Languages will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Panel -->
+    <div class="edit-panel" id="edit-panel">
+        <div class="edit-content">
+            <h2>Editar CV</h2>
+            
+            <!-- Personal Information -->
+            <div class="edit-section">
+                <h3>Información Personal</h3>
+                <div class="edit-field">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="edit-name">
+                </div>
+                <div class="edit-field">
+                    <label>Título (Español)</label>
+                    <input type="text" id="edit-title-es">
+                </div>
+                <div class="edit-field">
+                    <label>Título (Inglés)</label>
+                    <input type="text" id="edit-title-en">
+                </div>
+                <div class="edit-field">
+                    <label>Teléfono</label>
+                    <input type="text" id="edit-phone">
+                </div>
+                <div class="edit-field">
+                    <label>Email</label>
+                    <input type="text" id="edit-email">
+                </div>
+                <div class="edit-field">
+                    <label>LinkedIn</label>
+                    <input type="text" id="edit-linkedin">
+                </div>
+                <div class="edit-field">
+                    <label>Resumen (Español)</label>
+                    <textarea id="edit-summary-es"></textarea>
+                </div>
+                <div class="edit-field">
+                    <label>Resumen (Inglés)</label>
+                    <textarea id="edit-summary-en"></textarea>
+                </div>
+            </div>
+            
+            <!-- Experience -->
+            <div class="edit-section">
+                <h3>Experiencia Laboral</h3>
+                <div id="edit-experience-container">
+                    <!-- Experience items will be dynamically generated -->
+                </div>
+                <button class="add-item" onclick="addExperienceItem()">+ Añadir Experiencia</button>
+            </div>
+            
+            <!-- Education -->
+            <div class="edit-section">
+                <h3>Educación</h3>
+                <div id="edit-education-container">
+                    <!-- Education items will be dynamically generated -->
+                </div>
+                <button class="add-item" onclick="addEducationItem()">+ Añadir Educación</button>
+            </div>
+            
+            <!-- Skills -->
+            <div class="edit-section">
+                <h3>Habilidades</h3>
+                <div class="edit-field">
+                    <label>Habilidades (separadas por comas)</label>
+                    <input type="text" id="edit-skills" placeholder="Ej: CCTV, Redes, Servidores">
+                </div>
+            </div>
+            
+            <!-- Languages -->
+            <div class="edit-section">
+                <h3>Idiomas</h3>
+                <div class="edit-field">
+                    <label>Idiomas (separados por comas)</label>
+                    <input type="text" id="edit-languages" placeholder="Ej: Español: Nativo, Inglés: B1+">
+                </div>
+            </div>
+            
+            <div class="edit-buttons">
+                <button class="btn btn-secondary" onclick="closeEditPanel()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveCV()">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CV Data - EDIT THIS SECTION TO CUSTOMIZE YOUR CV
+        let cvData = {
+            personal: {
+                name: "Jaroth Badilla Sánchez",
+                title_es: "Técnico en Seguridad Electrónica",
+                title_en: "Electronic Security Technician",
+                phone: "+506 6452-6838",
+                email: "jbadillasanchez@outlook.com",
+                linkedin: "linkedin.com/in/jaroth-badilla",
+                summary_es: "Profesional especializado en instalación, mantenimiento y monitoreo de sistemas de seguridad electrónica. Experiencia en CCTV, alarmas y soporte técnico. Conocimientos en administración de servidores, redes y soluciones IT.",
+                summary_en: "Skilled professional in installation, maintenance, and monitoring of electronic security systems. Expertise in CCTV, alarms, and technical support. Knowledge in server administration, networking, and IT solutions."
+            },
+            experience: [
+                {
+                    position_es: "Técnico en Seguridad Electrónica",
+                    position_en: "Electronic Security Technician",
+                    company: "STS Security",
+                    date: "Oct 2024 - Actualidad",
+                    responsibilities_es: ["Instalación de sistemas de CCTV", "Mantenimiento de sistemas de alarma", "Redes, servidores, y mikrotik"],
+                    responsibilities_en: ["Installation of CCTV systems", "Maintenance of alarm systems", "Networks, servers, and MikroTik"]
+                },
+                {
+                    position_es: "Administrador de Sistemas",
+                    position_en: "System Administrator",
+                    company: "Softtek",
+                    date: "Abr 2023 – Oct 2024",
+                    responsibilities_es: ["Administración de servidores", "Monitoreo de red", "Implementación de seguridad"],
+                    responsibilities_en: ["Server administration", "Network monitoring", "Security implementation"]
+                },
+                {
+                    position_es: "Técnico de Soporte L3",
+                    position_en: "L3 Support Technician",
+                    company: "Infotree Global Solutions",
+                    date: "Jul 2022 – Abr 2023",
+                    responsibilities_es: ["Soporte técnico avanzado", "Resolución de problemas complejos"],
+                    responsibilities_en: ["Advanced technical support", "Complex problem resolution"]
+                },
+                {
+                    position_es: "Técnico de Soporte L1",
+                    position_en: "L1 Support Technician",
+                    company: "Infotree Global Solutions",
+                    date: "Sep 2021 – Jul 2022",
+                    responsibilities_es: ["Soporte técnico de primer nivel", "Atención a usuarios finales", "Documentación de incidencias"],
+                    responsibilities_en: ["First level technical support", "End-user assistance", "Incident documentation"]
+                }
+            ],
+            education: [
+                {
+                    degree_es: "Técnico en Telemática",
+                    degree_en: "Telematics Technician",
+                    institution: "INA",
+                    date: "2019 - 2021"
+                },
+                {
+                    degree_es: "Sistemas Operativos y Redes",
+                    degree_en: "Operating Systems & Networks",
+                    institution: "INA",
+                    date: "2019"
+                },
+                {
+                    degree_es: "Bachillerato",
+                    degree_en: "High School Diploma",
+                    institution: "Liceo Julián Volio Llorente",
+                    date: "2016"
+                }
+            ],
+            skills: ["CCTV", "Administración de Servidores", "Redes", "Soporte Técnico", "Azure", "Linux", "Virtualización", "Cisco", "Jira", "IT Essentials", "Ofimática", "MikroTik"],
+            languages: ["Español: Nativo", "Inglés: B1+"]
+        };
+
+        // Initialize CV
+        function initCV() {
+            loadCVFromStorage();
+            renderCV();
+        }
+
+        // Load CV from localStorage
+        function loadCVFromStorage() {
+            const savedCV = localStorage.getItem('cvData');
+            if (savedCV) {
+                cvData = JSON.parse(savedCV);
+            }
+        }
+
+        // Save CV to localStorage
+        function saveCVToStorage() {
+            localStorage.setItem('cvData', JSON.stringify(cvData));
+        }
+
+        // Render CV
+        function renderCV() {
+            // Personal Information
+            document.getElementById('name').textContent = cvData.personal.name;
+            document.getElementById('title-es').textContent = cvData.personal.title_es;
+            document.getElementById('title-en').textContent = cvData.personal.title_en;
+            document.getElementById('phone').textContent = cvData.personal.phone;
+            document.getElementById('email').textContent = cvData.personal.email;
+            document.getElementById('linkedin').textContent = cvData.personal.linkedin;
+            document.getElementById('summary-es').textContent = cvData.personal.summary_es;
+            document.getElementById('summary-en').textContent = cvData.personal.summary_en;
+
+            // Experience
+            const experienceContainer = document.getElementById('experience-container');
+            experienceContainer.innerHTML = '';
+            cvData.experience.forEach(exp => {
+                const expItem = document.createElement('div');
+                expItem.className = 'experience-item';
+                expItem.innerHTML = `
+                    <h3 class="position-es">${exp.position_es}</h3>
+                    <h3 class="position-en hidden">${exp.position_en}</h3>
+                    <div class="company">${exp.company}</div>
+                    <div class="date">${exp.date}</div>
+                    <ul class="responsibilities-es">
+                        ${exp.responsibilities_es.map(resp => `<li>${resp}</li>`).join('')}
+                    </ul>
+                    <ul class="responsibilities-en hidden">
+                        ${exp.responsibilities_en.map(resp => `<li>${resp}</li>`).join('')}
+                    </ul>
+                `;
+                experienceContainer.appendChild(expItem);
+            });
+
+            // Education
+            const educationContainer = document.getElementById('education-container');
+            educationContainer.innerHTML = '';
+            cvData.education.forEach(edu => {
+                const eduItem = document.createElement('div');
+                eduItem.className = 'education-item';
+                eduItem.innerHTML = `
+                    <h3 class="degree-es">${edu.degree_es}</h3>
+                    <h3 class="degree-en hidden">${edu.degree_en}</h3>
+                    <div class="institution">${edu.institution}</div>
+                    <div class="date">${edu.date}</div>
+                `;
+                educationContainer.appendChild(eduItem);
+            });
+
+            // Skills
+            const skillsContainer = document.getElementById('skills-container');
+            skillsContainer.innerHTML = '';
+            cvData.skills.forEach(skill => {
+                const skillTag = document.createElement('div');
+                skillTag.className = 'skill-tag';
+                skillTag.textContent = skill;
+                skillsContainer.appendChild(skillTag);
+            });
+
+            // Languages
+            const languagesContainer = document.getElementById('languages-container');
+            languagesContainer.innerHTML = '';
+            cvData.languages.forEach(lang => {
+                const langTag = document.createElement('div');
+                langTag.className = 'skill-tag';
+                langTag.textContent = lang;
+                languagesContainer.appendChild(langTag);
+            });
+        }
+
+        // Open Edit Panel
+        function openEditPanel() {
+            // Populate edit fields with current data
+            document.getElementById('edit-name').value = cvData.personal.name;
+            document.getElementById('edit-title-es').value = cvData.personal.title_es;
+            document.getElementById('edit-title-en').value = cvData.personal.title_en;
+            document.getElementById('edit-phone').value = cvData.personal.phone;
+            document.getElementById('edit-email').value = cvData.personal.email;
+            document.getElementById('edit-linkedin').value = cvData.personal.linkedin;
+            document.getElementById('edit-summary-es').value = cvData.personal.summary_es;
+            document.getElementById('edit-summary-en').value = cvData.personal.summary_en;
+            document.getElementById('edit-skills').value = cvData.skills.join(', ');
+            document.getElementById('edit-languages').value = cvData.languages.join(', ');
+
+            // Render experience items for editing
+            renderEditExperience();
+            renderEditEducation();
+
+            document.getElementById('edit-panel').style.display = 'block';
+        }
+
+        // Close Edit Panel
+        function closeEditPanel() {
+            document.getElementById('edit-panel').style.display = 'none';
+        }
+
+        // Save CV
+        function saveCV() {
+            // Save personal information
+            cvData.personal.name = document.getElementById('edit-name').value;
+            cvData.personal.title_es = document.getElementById('edit-title-es').value;
+            cvData.personal.title_en = document.getElementById('edit-title-en').value;
+            cvData.personal.phone = document.getElementById('edit-phone').value;
+            cvData.personal.email = document.getElementById('edit-email').value;
+            cvData.personal.linkedin = document.getElementById('edit-linkedin').value;
+            cvData.personal.summary_es = document.getElementById('edit-summary-es').value;
+            cvData.personal.summary_en = document.getElementById('edit-summary-en').value;
+
+            // Save skills
+            cvData.skills = document.getElementById('edit-skills').value.split(',').map(s => s.trim()).filter(s => s);
+
+            // Save languages
+            cvData.languages = document.getElementById('edit-languages').value.split(',').map(s => s.trim()).filter(s => s);
+
+            // Save experience
+            const expItems = document.querySelectorAll('.edit-experience-item');
+            cvData.experience = [];
+            expItems.forEach(item => {
+                const exp = {
+                    position_es: item.querySelector('.edit-position-es').value,
+                    position_en: item.querySelector('.edit-position-en').value,
+                    company: item.querySelector('.edit-company').value,
+                    date: item.querySelector('.edit-date').value,
+                    responsibilities_es: item.querySelector('.edit-responsibilities-es').value.split('\n').filter(r => r.trim()),
+                    responsibilities_en: item.querySelector('.edit-responsibilities-en').value.split('\n').filter(r => r.trim())
+                };
+                if (exp.position_es || exp.position_en) {
+                    cvData.experience.push(exp);
+                }
+            });
+
+            // Save education
+            const eduItems = document.querySelectorAll('.edit-education-item');
+            cvData.education = [];
+            eduItems.forEach(item => {
+                const edu = {
+                    degree_es: item.querySelector('.edit-degree-es').value,
+                    degree_en: item.querySelector('.edit-degree-en').value,
+                    institution: item.querySelector('.edit-institution').value,
+                    date: item.querySelector('.edit-date').value
+                };
+                if (edu.degree_es || edu.degree_en) {
+                    cvData.education.push(edu);
+                }
+            });
+
+            // Save to localStorage and re-render
+            saveCVToStorage();
+            renderCV();
+            closeEditPanel();
+        }
+
+        // Render Experience for Editing
+        function renderEditExperience() {
+            const container = document.getElementById('edit-experience-container');
+            container.innerHTML = '';
+            cvData.experience.forEach((exp, index) => {
+                const expItem = document.createElement('div');
+                expItem.className = 'edit-experience-item';
+                expItem.innerHTML = `
+                    <div class="edit-field">
+                        <label>Puesto (Español)</label>
+                        <input type="text" class="edit-position-es" value="${exp.position_es}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Puesto (Inglés)</label>
+                        <input type="text" class="edit-position-en" value="${exp.position_en}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Empresa</label>
+                        <input type="text" class="edit-company" value="${exp.company}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Fecha</label>
+                        <input type="text" class="edit-date" value="${exp.date}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Responsabilidades (Español) - una por línea</label>
+                        <textarea class="edit-responsibilities-es">${exp.responsibilities_es.join('\n')}</textarea>
+                    </div>
+                    <div class="edit-field">
+                        <label>Responsabilidades (Inglés) - una por línea</label>
+                        <textarea class="edit-responsibilities-en">${exp.responsibilities_en.join('\n')}</textarea>
+                    </div>
+                    <button class="remove-item" onclick="removeExperienceItem(${index})">Eliminar</button>
+                `;
+                container.appendChild(expItem);
+            });
+        }
+
+        // Render Education for Editing
+        function renderEditEducation() {
+            const container = document.getElementById('edit-education-container');
+            container.innerHTML = '';
+            cvData.education.forEach((edu, index) => {
+                const eduItem = document.createElement('div');
+                eduItem.className = 'edit-education-item';
+                eduItem.innerHTML = `
+                    <div class="edit-field">
+                        <label>Título (Español)</label>
+                        <input type="text" class="edit-degree-es" value="${edu.degree_es}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Título (Inglés)</label>
+                        <input type="text" class="edit-degree-en" value="${edu.degree_en}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Institución</label>
+                        <input type="text" class="edit-institution" value="${edu.institution}">
+                    </div>
+                    <div class="edit-field">
+                        <label>Fecha</label>
+                        <input type="text" class="edit-date" value="${edu.date}">
+                    </div>
+                    <button class="remove-item" onclick="removeEducationItem(${index})">Eliminar</button>
+                `;
+                container.appendChild(eduItem);
+            });
+        }
+
+        // Add Experience Item
+        function addExperienceItem() {
+            cvData.experience.push({
+                position_es: "",
+                position_en: "",
+                company: "",
+                date: "",
+                responsibilities_es: [],
+                responsibilities_en: []
+            });
+            renderEditExperience();
+        }
+
+        // Add Education Item
+        function addEducationItem() {
+            cvData.education.push({
+                degree_es: "",
+                degree_en: "",
+                institution: "",
+                date: ""
+            });
+            renderEditEducation();
+        }
+
+        // Remove Experience Item
+        function removeExperienceItem(index) {
+            cvData.experience.splice(index, 1);
+            renderEditExperience();
+        }
+
+        // Remove Education Item
+        function removeEducationItem(index) {
+            cvData.education.splice(index, 1);
+            renderEditEducation();
+        }
+
+        // Toggle Language
+        function toggleLanguage() {
+            const langText = document.getElementById('lang-text');
+            const printText = document.querySelector('.print-text');
+            
+            // Toggle hidden class for all Spanish elements
+            document.querySelectorAll('.summary-es, .section-title-es, .job-title-es, .position-es, .responsibilities-es, .degree-es, .skills-es').forEach(el => {
+                el.classList.toggle('hidden');
+            });
+            
+            // Toggle hidden class for all English elements
+            document.querySelectorAll('.summary-en, .section-title-en, .job-title-en, .position-en, .responsibilities-en, .degree-en, .skills-en').forEach(el => {
+                el.classList.toggle('hidden');
+            });
+            
+            // Update language button text
+            if (langText.textContent === 'EN') {
+                langText.textContent = 'ES';
+                printText.textContent = 'Print CV';
+            } else {
+                langText.textContent = 'EN';
+                printText.textContent = 'Imprimir CV';
+            }
+        }
+
+        // Initialize CV when page loads
+        window.onload = initCV;
+    </script>
+</body>
+</html>
